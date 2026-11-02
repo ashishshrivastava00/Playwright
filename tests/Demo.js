@@ -1,0 +1,10 @@
+let message="Hello";
+message =2;
+let message1  = "Hello";
+message1 = "World";
+console.log(message1);
+message1 = "2";
+let age  = 20;
+console.log(age);
+let user = { name: "John", age: 30 };
+console.log(user);

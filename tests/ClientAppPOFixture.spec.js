@@ -2,13 +2,9 @@ const { test, expect } = require('@playwright/test');
 const {POManager}= require('../PageObject/POManager');
 const {CheckoutPage}= require('../PageObject/CheckoutPage');
 const {customtest} = require('./Utils/test-base.js');
-//JSON->Stringify->JSON.parse
-/*const testData = JSON.parse(
-JSON.stringify(require('./utils/PlaceOrderTestdata.json'))  //to parametrization of test data from json file
-);
-for(const Data of testData){*/
 
-customtest('client app login', async ({ page,testdataforOrder }) => {
+
+customtest('client app login1', async ({ page,testdataforOrder }) => {
     //const productName = testData.productName;cmd
     const products = page.locator('.card-body');
     const poManager = new POManager(page);

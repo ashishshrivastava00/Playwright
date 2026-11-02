@@ -1,7 +1,7 @@
 const {test,expect}=require('@playwright/test')  //to initiate the playwright test framework
 
 
-test('second test', async ({page}) =>   //async is a keyword for asynchronous functions
+test('@web second test', async ({page}) =>   //async is a keyword for asynchronous functions
 {
     await page.goto('https://rahulshettyacademy.com/client/#/auth/login');  //to navigate to the given URL
     // await page.waitForTimeout(5000);  //to wait for 5 seconds
@@ -20,7 +20,7 @@ test('second test', async ({page}) =>   //async is a keyword for asynchronous fu
 
 });
 
-test.only('Adding to cart', async ({page}) =>   //async is a keyword for asynchronous functions
+test('@web Adding to cart', async ({page}) =>   //async is a keyword for asynchronous functions
 {
     await page.goto('https://rahulshettyacademy.com/client/#/auth/login');  //to navigate to the given URL
      await page.waitForTimeout(5000);  //to wait for 5 seconds

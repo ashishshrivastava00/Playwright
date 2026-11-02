@@ -1,5 +1,5 @@
-const {baseTest} = require('@playwright/test');
-exports.test = base.test.extend({
+const base = require('@playwright/test');
+exports.customtest = base.test.extend({
 
 testdataforOrder:
 {
