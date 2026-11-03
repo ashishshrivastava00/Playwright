@@ -7,7 +7,11 @@ class DashboardPage {
 
   }
     async waitForPageLoaded() {
-    await this.products.first().waitFor();
+    await this.page.waitForLoadState('networkidle');
+    await this.products.first().waitFor({
+        state: 'visible',
+        timeout: 10000
+    });
   }
   async SearchProduct(productName){
   
