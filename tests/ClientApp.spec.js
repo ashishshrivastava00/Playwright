@@ -1,6 +1,6 @@
 const { test, expect } = require('@playwright/test');
 
-test('client app login', async ({ page }) => {
+test('@web client app login', async ({ page }) => {
     const productName = 'ZARA COAT 3';
     const products = page.locator('.card-body');
     const email = "asgugma@gmail.com";

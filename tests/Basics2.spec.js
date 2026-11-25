@@ -1,7 +1,7 @@
 const {test,expect}=require('@playwright/test');  //to initiate the playwright test framework
 const constants = require('node:constants');
 
-test('client app login', async ({page}) =>   //async is a keyword for asynchronous functions
+test('@web client app login', async ({page}) =>   //async is a keyword for asynchronous functions
 {
     const productname = 'ZARA COAT 3';
     const products = page.locator(".card-body");

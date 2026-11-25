@@ -1,5 +1,6 @@
 const { test, expect } = require('@playwright/test');
-
+//test.describe.configure({mode:'parallel'});
+test.describe.configure({mode:'serial'});
 test("Popup Validation", async ({ page }) => {
   await page.goto("https://rahulshettyacademy.com/AutomationPractice/");
   /*await page.goto("https://google.com/");
@@ -25,20 +26,25 @@ test("Popup Validation", async ({ page }) => {
 test('screenshot and other visual test', async({page})=>
 {
      await page.goto("https://rahulshettyacademy.com/AutomationPractise/");
-     expect(page.locator("#displayed-text")).toBeVisible()
+     await expect(page.locator("#displayed-text")).toBeVisible();
      await page.locator('#displayed-text').screenshot({path:"screenshot1.png"});
      await page.locator("#hide-textbox").click();
      await page.screenshot({path:"screenshot.png"});
-     await expect(page.locator("#display-text")).toBeHidden();
+     await expect(page.locator("#displayed-text")).toBeHidden();
 });
 
-test.only('Visual testing',async({page})=>
+test('Visual testing',async({page})=>
 {
 
-await page.goto("https://www.rediff.com/");
-expect(await page.screenshot({})).toMatchSnapshot('Landing.png');
+await page.goto("https://rahulshettyacademy.com/AutomationPractise/");
 
+ const inputBox = page.locator('#displayed-text');
+  await expect(inputBox).toBeVisible();
 
+  await expect(inputBox).toHaveScreenshot('displayed-text.png');
 
+  await page.locator('#hide-textbox').click();
+
+  await expect(inputBox).toBeHidden();
 
 });
