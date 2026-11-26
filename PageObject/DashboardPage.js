@@ -21,10 +21,23 @@ class DashboardPage {
     for (let i = 0; i < count; i++) {
         const title = await this.products.nth(i).locator('b').textContent();
         console.log(title);
-        if (title?.trim() === productName) {
+        if (title.trim() === productName) {
+
+    console.log("Product matched");
             await this.products.nth(i).getByRole('button', { name: /Add To Cart/i }).click();
-            await this.page.locator('#toast-container').waitFor();
+            //await this.page.locator('#toast-container').waitFor();
+             console.log("Before click");
+            /* await this.products
+                .nth(i)
+                .locator("text= Add To Cart")
+                .click(); */
+                   console.log("After click");
+                   console.log("Waiting for toast");
+                await this.page.locator("#toast-container").waitFor({state: "visible",timeout: 15000 });
+
+                 console.log("Toast appeared");
             return;    
+        
         }
     }
 

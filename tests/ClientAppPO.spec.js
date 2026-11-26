@@ -62,7 +62,7 @@ customtest('@web client app login with customtest1', async ({ page,testdataforOr
     await checkoutPage.CheckoutProduct('ind');
     await expect(page.locator('.user__name input.text-validated').nth(0)).toHaveValue(testdataforOrder.user);
     await checkoutPage.PlaceOrder();
- 
+ console.log(await this.page.locator("body").textContent());
     await expect(page.getByText('Thankyou for the order.')).toBeVisible();
     const orderId = await checkoutPage.OrderLocator();
     await page.pause();
