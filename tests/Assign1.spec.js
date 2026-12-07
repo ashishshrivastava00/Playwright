@@ -1,10 +1,11 @@
 import { test, expect } from '@playwright/test';
 
 export async function loginAndGoToBooking(page) {
-  await page.goto('https://eventhub.rahulshettyacademy.com');
+  await page.goto('https://eventhub.rahulshettyacademy.com/login');
   await page.getByPlaceholder('you@email.com').fill('ashishs@gmail.com');
-  await page.getByRole('textbox', { name: 'Password' }).fill('Ashish@1234');
+  await page.getByRole('textbox', { name: 'Password' }).fill('Ash@2709');
   await page.getByRole('button', { name: 'Sign In' }).click();
+  await expect(page.getByRole('link', { name: 'Browse Events →' })).toBeVisible();
 }
 
 test('Event Test', async ({ page }) => {
@@ -99,7 +100,11 @@ test.only('Group bookings Test', async ({ page }) => {
  const eventCard = page.getByRole('article').filter({ has: page.getByRole('heading', { name: 'World Tech Summit' }) });
 await eventCard.getByRole('link', { name: 'Book Now' }).click();
   // Fill booking form
-  await page.locator('button').filter({ hasText: '+' }).dblclick();
+  const increaseTickets = page.getByRole('button', { name: '+' });
+  await increaseTickets.click();
+  await increaseTickets.click();
+  await expect(page.locator('#ticket-count')).toHaveText('3');
+  const ticketCount = Number(await page.locator('#ticket-count').innerText());
   await page.getByRole('textbox', { name: 'Full Name*' }).fill('Ashish');
   await page.getByTestId('customer-email').fill('ashish.booker@example.com');
   await page.getByRole('textbox', { name: 'Phone Number*' }).fill('9157898272');
@@ -109,11 +114,6 @@ await eventCard.getByRole('link', { name: 'Book Now' }).click();
   await page.getByRole('button', { name: 'View My Bookings' }).click();
   await expect(page).toHaveURL(/bookings/i);
   await page.getByRole('button', { name: 'View Details' }).nth(0).click();
- await  page.pause()
-   const tickets = await page.locator('text=Tickets').locator('..').textContent();
-   console.log(tickets);
-   const ticketCount = Number(tickets?.match(/\d+/)?.[0] || 0);
-   console.log(ticketCount);
   const bookref= await page.locator('span.text-gray-900.font-mono').textContent();
   await console.log(bookref);
   await expect(bookref).toContain('W');

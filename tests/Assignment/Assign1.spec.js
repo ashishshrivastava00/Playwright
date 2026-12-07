@@ -8,23 +8,24 @@ export async function loginAndGoToBooking(page) {
 }
 
 test.only('Event Test', async ({ page }) => {
+  const eventTitle = `My first event ${Date.now()}`;
   await loginAndGoToBooking(page);
   await page.getByRole('link', { name: 'Browse Events →' }).click();
   await expect(page.getByText('Upcoming Events')).toBeVisible();
   await page.getByRole('button', { name: /Add New Event/i }).click();
   await expect(page.getByRole('heading', { name: /\+ New Event/i })).toBeVisible();
   await expect(page.getByText('You can add up to 6 events.')).toBeVisible();
-  await page.getByTestId('event-title-input').fill('My first event');
+  await page.getByTestId('event-title-input').fill(eventTitle);
   await page.getByRole('textbox', { name: 'Describe the event…' }).fill('its a test event');
   await page.getByLabel('Category*').selectOption('Concert');
   await page.getByRole('textbox', { name: 'City*' }).fill('Pune');
   await page.getByRole('textbox', { name: 'Venue*' }).fill('wakad');
-  await page.getByLabel('Event Date & Time*').fill(dateTimeLocalInput('2027-12-31T10:00'));
+  await page.getByLabel('Event Date & Time*').fill('2027-12-31T10:00');
   await page.getByRole('spinbutton', { name: 'Price ($)*' }).fill('100');
   await page.getByRole('spinbutton', { name: 'Total Seats*' }).fill('100');
   await page.getByRole('textbox', { name: 'Image URL (optional)' }).fill('myfirstevent.com');
   await page.getByTestId('add-event-btn').click();
-  await expect(page.locator('tbody tr').last().locator('td').first()).toContainText(/My ?first ?event/i);
+  await expect(page.locator('tbody tr').filter({ hasText: eventTitle })).toBeVisible();
 });
 
 test('Event card test', async ({ page }) => {

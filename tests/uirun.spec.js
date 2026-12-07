@@ -35,9 +35,8 @@ await page.getByText('Success! The Form has been submitted successfully!.').wait
 //5 second timeout set for expect assertion to check if the text is visible on the page
 await expect(page.getByText('Success! The Form has been submitted successfully!.')).toBeVisible({timeout:100});
 await page.getByRole('link', { name: 'Shop' }).click();
-const firstSection = page.locator(".my-4").allTextContents();
-console.log(firstSection)
-await expect(firstSection).first().toHavetext("Shop");
+const firstSection = page.locator(".my-4").first();
+await expect(firstSection).toContainText("Shop");
 
 const nokiaCard = page.locator('app-card').filter({
 hasText: 'Nokia Edge'
