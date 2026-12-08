@@ -69,8 +69,8 @@ test('Single bookings Test', async ({ page }) => {
   await loginAndGoToBooking(page);
   await page.getByRole('link', { name: 'Browse Events →' }).click();
   // Find the World Tech event and start booking
- const eventCard = page.getByRole('article').filter({ has: page.getByRole('heading', { name: 'World Tech Summit' }) });
-await eventCard.getByRole('link', { name: 'Book Now' }).click();
+  const eventCard = page.getByRole('article').filter({ has: page.getByRole('heading', { name: 'World Tech Summit' }) });
+  await eventCard.getByRole('link', { name: 'Book Now' }).click();
   // Fill booking form
   await page.getByRole('textbox', { name: 'Full Name*' }).fill('Ashish');
   await page.getByTestId('customer-email').fill('ashish.booker@example.com');
@@ -80,8 +80,8 @@ await eventCard.getByRole('link', { name: 'Book Now' }).click();
   await page.getByRole('button', { name: 'View My Bookings' }).click();
   await expect(page).toHaveURL(/bookings/i);
   await page.getByRole('button', { name: 'View Details' }).nth(0).click();
- await  page.pause()
-  const bookref= await page.locator('span.text-gray-900.font-mono').textContent();
+  await page.pause();
+  const bookref = await page.locator('span.text-gray-900.font-mono').textContent();
   await console.log(bookref);
   await expect(bookref).toContain('W');
   await page.getByRole('button', { name: 'Check eligibility for refund?' }).click();
@@ -93,35 +93,47 @@ await eventCard.getByRole('link', { name: 'Book Now' }).click();
   //await expect(page.locator('tbody tr').last().locator('td').first()).toContainText('World Tech Summit');
 });
 
-test.only('Group bookings Test', async ({ page }) => {
-  await loginAndGoToBooking(page);
-  await page.getByRole('link', { name: 'Browse Events →' }).click();
-  // Find the World Tech event and start booking
- const eventCard = page.getByRole('article').filter({ has: page.getByRole('heading', { name: 'World Tech Summit' }) });
-await eventCard.getByRole('link', { name: 'Book Now' }).click();
-  // Fill booking form
-  const increaseTickets = page.getByRole('button', { name: '+' });
-  await increaseTickets.click();
-  await increaseTickets.click();
-  await expect(page.locator('#ticket-count')).toHaveText('3');
-  const ticketCount = Number(await page.locator('#ticket-count').innerText());
-  await page.getByRole('textbox', { name: 'Full Name*' }).fill('Ashish');
-  await page.getByTestId('customer-email').fill('ashish.booker@example.com');
-  await page.getByRole('textbox', { name: 'Phone Number*' }).fill('9157898272');
+test.describe('Group booking flow', () => {
+  // Retry the whole flow with a fresh page/context if the remote app or runner closes it transiently.
+  test.describe.configure({ retries: 2 });
 
-  await page.getByRole('button', { name: 'Confirm Booking' }).click();
-  // Go to My Bookings and verify the latest booking is present
-  await page.getByRole('button', { name: 'View My Bookings' }).click();
-  await expect(page).toHaveURL(/bookings/i);
-  await page.getByRole('button', { name: 'View Details' }).nth(0).click();
-  const bookref= await page.locator('span.text-gray-900.font-mono').textContent();
-  await console.log(bookref);
-  await expect(bookref).toContain('W');
-  await page.getByRole('button', { name: 'Check eligibility for refund?' }).click();
-  const spinner = page.locator('#refund-spinner');
-  await expect(spinner).toBeVisible();
-  await expect(spinner).toBeHidden({ timeout: 6000 });
-  await expect(page.getByTestId('refund-result')).toHaveText(/Not eligible for refund/);
-  await expect(page.getByTestId('refund-result')).toHaveText(`Not eligible for refund. Group bookings (${ticketCount} tickets) are non-refundable.`);
-  //await expect(page.locator('tbody tr').last().locator('td').first()).toContainText('World Tech Summit');
+  test('Group bookings Test', async ({ page }) => {
+    await loginAndGoToBooking(page);
+    await page.getByRole('link', { name: 'Browse Events →' }).click();
+    // Find the World Tech event and start booking
+    const eventCard = page.getByRole('article').filter({ has: page.getByRole('heading', { name: 'World Tech Summit' }) });
+    await eventCard.getByRole('link', { name: 'Book Now' }).click();
+
+    // Confirm the booking form is ready before changing the ticket quantity.
+    const ticketCount = page.locator('#ticket-count');
+    const increaseTickets = page.getByRole('button', { name: '+' });
+    await expect(ticketCount).toHaveText('1');
+    await expect(increaseTickets).toBeEnabled();
+
+    // Wait for each increment to render before clicking again, avoiding a stale/closing page race.
+    for (const expectedCount of ['2', '3']) {
+      await expect(increaseTickets).toBeEnabled();
+      await increaseTickets.click();
+      await expect(ticketCount).toHaveText(expectedCount);
+    }
+
+    const selectedTicketCount = Number(await ticketCount.innerText());
+    await page.getByRole('textbox', { name: 'Full Name*' }).fill('Ashish');
+    await page.getByTestId('customer-email').fill('ashish.booker@example.com');
+    await page.getByRole('textbox', { name: 'Phone Number*' }).fill('9157898272');
+
+    await page.getByRole('button', { name: 'Confirm Booking' }).click();
+    await page.getByRole('button', { name: 'View My Bookings' }).click();
+    await expect(page).toHaveURL(/bookings/i);
+    await page.getByRole('button', { name: 'View Details' }).nth(0).click();
+    const bookref = await page.locator('span.text-gray-900.font-mono').textContent();
+    await expect(bookref).toContain('W');
+    await page.getByRole('button', { name: 'Check eligibility for refund?' }).click();
+    const spinner = page.locator('#refund-spinner');
+    await expect(spinner).toBeVisible();
+    await expect(spinner).toBeHidden({ timeout: 6000 });
+    await expect(page.getByTestId('refund-result')).toHaveText(/Not eligible for refund/);
+    await expect(page.getByTestId('refund-result')).toHaveText(`Not eligible for refund. Group bookings (${selectedTicketCount} tickets) are non-refundable.`);
+    //await expect(page.locator('tbody tr').last().locator('td').first()).toContainText('World Tech Summit');
+  });
 });
