@@ -1,6 +1,6 @@
 const path = require('path');
 const { test, expect, request } = require('@playwright/test');
-const { customtest } = require('./utils/Fixtures.js');
+const { customtest } = require('./Utils/Fixtures.js');
 
 //const customtest = test.extend();
 
