@@ -3,7 +3,7 @@ const {POManager}= require('../PageObject/POManager');
 const {CheckoutPage}= require('../PageObject/CheckoutPage');
 const {customtest} = require('./Utils/test-base.js');
 
-
+//updating for fixes
 customtest('client app login1', async ({ page,testdataforOrder }) => {
     //const productName = testData.productName;cmd
     const products = page.locator('.card-body');
