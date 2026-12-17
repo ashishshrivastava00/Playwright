@@ -17,11 +17,13 @@ constructor(page:Page){
 }
 getLoginPage()
 {
+    // Return the client login page object.
     return this.loginpage;
 }
 
 getDashboardPage()
 {
+    // Return the dashboard page object.
     return this.dashboardPage;
 }
 

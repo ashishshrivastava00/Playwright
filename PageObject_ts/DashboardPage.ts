@@ -13,15 +13,22 @@ export class DashboardPage {
 
   }
   async SearchProduct(productName: string) {
-  
+    // Step 1: Wait for the first product to be available.
     await this.producttext;
     await this.products.first().waitFor();
+
+    // Step 2: Count all available products.
     const count = await this.products.count();
+
+    // Step 3: Search each product for the requested name.
     for (let i = 0; i < count; i++) {
         const title = await this.products.nth(i).locator('b').textContent();
         console.log(title);
         if (title && title.trim() === productName) {
+            // Step 4: Add the matching product to the cart.
             await this.products.nth(i).getByRole('button', { name: /Add To Cart/i }).click();
+
+            // Step 5: Wait until the cart confirmation toast appears.
             await this.page.locator('#toast-container').waitFor();
             return;    
         }
@@ -32,6 +39,7 @@ export class DashboardPage {
   }
   async NavigateToCart()
   {
+    // Step 1: Open the cart page.
     await this.Cartbtn.click();
   }
 }
